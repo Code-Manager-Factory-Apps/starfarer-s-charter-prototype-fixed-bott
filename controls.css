@@ -1,0 +1,169 @@
+/* Fixed bottom flight control zone */
+#controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  height: 130px;
+  z-index: 12;
+  pointer-events: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#pad,
+#nub,
+#btnFire,
+#btnLand {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Bottom-left virtual joystick pad (130x130) */
+#pad {
+  position: absolute;
+  left: 16px;
+  bottom: 0;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: grab;
+  background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.55) 0%, rgba(8, 13, 26, 0.78) 100%);
+  border: 1.5px solid rgba(94, 234, 212, 0.34);
+  box-shadow:
+    inset 0 0 22px rgba(45, 212, 191, 0.12),
+    0 4px 20px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#pad::before {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  border: 1px dashed rgba(142, 164, 200, 0.2);
+  pointer-events: none;
+}
+
+#pad::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10%;
+  height: 10%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(142, 164, 200, 0.24);
+  pointer-events: none;
+}
+
+#pad.active {
+  cursor: grabbing;
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow:
+    inset 0 0 26px rgba(56, 189, 248, 0.2),
+    0 0 18px rgba(56, 189, 248, 0.22);
+}
+
+/* Thumb nub (44x44) */
+#nub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 35% 32%, rgba(125, 211, 252, 0.95), rgba(14, 165, 233, 0.88) 55%, rgba(13, 148, 136, 0.9) 100%);
+  border: 1.5px solid rgba(224, 242, 254, 0.8);
+  box-shadow:
+    0 2px 12px rgba(56, 189, 248, 0.45),
+    inset 0 1px 4px rgba(255, 255, 255, 0.35);
+  transform: translate3d(var(--nx, 0px), var(--ny, 0px), 0);
+  transition: transform 0.12s ease-out;
+  will-change: transform;
+}
+
+#pad.active #nub {
+  transition: none;
+}
+
+/* Bottom-right round action buttons */
+#btnFire,
+#btnLand {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  padding: 0;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+/* FIRE: right 16, 80x80 */
+#btnFire {
+  right: 16px;
+  width: 80px;
+  height: 80px;
+  min-width: 80px;
+  min-height: 80px;
+  font-size: 13px;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, rgba(244, 63, 94, 0.94), rgba(190, 18, 60, 0.94));
+  border: 2px solid rgba(253, 164, 175, 0.72);
+  box-shadow: 0 4px 18px rgba(244, 63, 94, 0.38);
+}
+
+#btnFire.active,
+#btnFire:active {
+  transform: translateY(-50%) scale(0.93);
+  border-color: rgba(255, 228, 230, 0.92);
+  box-shadow: 0 0 22px rgba(244, 63, 94, 0.65);
+}
+
+/* LAND: right 108, 64x64 */
+#btnLand {
+  right: 108px;
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  min-height: 64px;
+  font-size: 11px;
+  line-height: 1.15;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, rgba(14, 165, 233, 0.9), rgba(13, 148, 136, 0.92));
+  border: 1.5px solid rgba(94, 234, 212, 0.72);
+  box-shadow: 0 4px 16px rgba(13, 148, 136, 0.35);
+}
+
+#btnLand:not(:disabled):active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+#btnLand:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  color: rgba(142, 164, 200, 0.75);
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(148, 163, 184, 0.28);
+  box-shadow: none;
+}
